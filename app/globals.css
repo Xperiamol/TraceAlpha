@@ -1,0 +1,122 @@
+/* Hallmark · genre: atmospheric · macrostructure: Workbench/Marquee · design-system: design.md · designed-as-app */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  @apply bg-slate-950 text-slate-300 antialiased;
+  background-image:
+    radial-gradient(ellipse 75% 50% at 92% -15%, rgba(8, 145, 178, 0.08), transparent),
+    radial-gradient(ellipse 55% 40% at -10% 90%, rgba(14, 116, 144, 0.05), transparent);
+}
+
+/* Focus must appear instantly — never animate the ring. */
+:focus-visible {
+  outline: 2px solid rgb(103 232 249 / .9);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.15s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.15s !important;
+  }
+}
+
+::selection {
+  @apply bg-cyan-400/25 text-cyan-50;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-600;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-slate-500;
+  background-clip: content-box;
+}
+
+@layer components {
+  .glass {
+    @apply rounded-2xl border border-white/10 bg-slate-900/65 shadow-card backdrop-blur-sm;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium;
+  }
+  .btn-primary {
+    @apply relative inline-flex items-center gap-2 rounded-xl bg-cyan-300 px-5 py-2.5 text-sm font-semibold text-slate-950 transition-colors duration-200 hover:bg-cyan-200 active:scale-[.98] disabled:opacity-40;
+  }
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 rounded-xl border border-white/15 bg-white/5 px-5 py-2.5 text-sm font-medium text-slate-100 transition-colors duration-200 hover:border-cyan-200/50 hover:bg-white/10 active:scale-[.98] disabled:opacity-40;
+  }
+  .field {
+    @apply w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2.5 text-sm text-slate-50 outline-none transition placeholder:text-slate-500 focus:border-cyan-300 focus:ring-2 focus:ring-cyan-300/15;
+  }
+  .kicker {
+    @apply text-[11px] font-semibold uppercase tracking-[0.14em] text-cyan-200/70;
+  }
+  .shimmer-text {
+    background: linear-gradient(110deg, #1e293b 30%, #2563eb 50%, #1e293b 70%);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    @apply animate-shimmer;
+  }
+}
+
+/* Theme lock for every dark application surface. These selectors intentionally
+   override legacy light-theme utilities in page and shared components. */
+@layer utilities {
+  :is(.landing, .workspace) .text-slate-900 { color: rgb(248 250 252); }
+  :is(.landing, .workspace) .text-slate-700 { color: rgb(226 232 240); }
+  :is(.landing, .workspace) .text-slate-600 { color: rgb(203 213 225); }
+  :is(.landing, .workspace) .text-slate-500 { color: rgb(148 163 184); }
+  :is(.landing, .workspace) .text-slate-400 { color: rgb(148 163 184); }
+  :is(.landing, .workspace) .border-slate-100,
+  :is(.landing, .workspace) .border-slate-200 { border-color: rgb(148 163 184 / .22); }
+  :is(.landing, .workspace) .border-slate-300 { border-color: rgb(148 163 184 / .44); }
+  :is(.landing, .workspace) .bg-slate-50,
+  :is(.landing, .workspace) .bg-slate-100 { background-color: rgb(15 23 42 / .82); }
+  :is(.landing, .workspace) .bg-slate-50\/60 { background-color: rgb(15 23 42 / .62); }
+  :is(.landing, .workspace) .bg-blue-50 { background-color: rgb(34 211 238 / .12); }
+  :is(.landing, .workspace) .text-blue-600,
+  :is(.landing, .workspace) .text-blue-700 { color: rgb(103 232 249); }
+  :is(.landing, .workspace) .text-emerald-700 { color: rgb(110 231 183); }
+  :is(.landing, .workspace) .text-amber-700 { color: rgb(253 230 138); }
+  :is(.landing, .workspace) .text-red-700 { color: rgb(253 164 175); }
+  :is(.landing, .workspace) .text-red-600 { color: rgb(252 165 165); }
+  :is(.landing, .workspace) .bg-emerald-50 { background-color: rgb(16 185 129 / .13); }
+  :is(.landing, .workspace) .bg-amber-50 { background-color: rgb(245 158 11 / .13); }
+  :is(.landing, .workspace) .bg-red-50 { background-color: rgb(244 63 94 / .13); }
+  :is(.landing, .workspace) .border-emerald-200,
+  :is(.landing, .workspace) .border-emerald-300 { border-color: rgb(110 231 183 / .4); }
+  :is(.landing, .workspace) .border-amber-200 { border-color: rgb(253 230 138 / .38); }
+  :is(.landing, .workspace) .border-red-200 { border-color: rgb(253 164 175 / .38); }
+  :is(.landing, .workspace) .glass { background-color: rgb(15 23 42 / .78); border-color: rgb(148 163 184 / .2); }
+  :is(.landing, .workspace) input[type="range"] { accent-color: rgb(103 232 249); }
+}
